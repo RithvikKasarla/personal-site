@@ -5,7 +5,7 @@ date: 2026-12-18
 draft: true
 ---
 
-My cousin was getting married, and I had a product to keep moving. I build Centura, software that helps landlords keep their rental licenses and city paperwork up to date, and I am its only engineer. I was not going to spend the wedding at my laptop, writing code or prompting an agent.
+My cousin was getting married, and I had a product to keep moving. I build Centura, software that helps landlords keep their rental licences and city paperwork up to date, and I am its only engineer. I was not going to spend the wedding at my laptop, writing code or prompting an agent.
 
 In about a week, more than 100 pull requests merged anyway. I wrote none of the code.
 
@@ -42,7 +42,7 @@ An agent that needs a decision stops and waits. If every decision waits for me, 
 
 So on the Thursday before the wedding, we did sprint planning. The manager went through the backlog, found every issue that needed a product decision, and asked me about them one at a time. Each question came with choices and a recommendation. I answered 18 that day.
 
-One example: the city’s record and a customer’s own paper sometimes show different expiry dates for the same license. Which one should win? No agent can work that out from the code. I decided the customer chooses.
+One example: the city’s record and a customer’s own paper sometimes show different expiry dates for the same licence. Which one should win? No agent can work that out from the code. I decided the customer chooses.
 
 With those settled, the manager grouped the issues so that no two engineers would edit the same files, and started them in parallel.
 
@@ -77,7 +77,7 @@ Anything that gets through is merged by the manager. I gave it standing permissi
 
 ## The customer who has never seen the code
 
-Marisol Vega is 52. She manages a school cafeteria and owns a three-unit building in Philadelphia. She does everything on her phone, and she is wary of websites that ask for personal details. She wants a reminder before her license expires, and she does not want to be sold anything.
+Marisol Vega is 52. She manages a school cafeteria and owns a three-unit building in Philadelphia. She does everything on her phone, and she is wary of websites that ask for personal details. She wants a reminder before her licence expires, and she does not want to be sold anything.
 
 Marisol is an agent. It cannot read the code. It gets a phone-sized screen, and it can tap, type and scroll. After each step it writes down what it sees, what it expected and how it feels, and marks the step as matched, surprised, confused or blocked.
 
@@ -93,7 +93,7 @@ The engineer fixed it and the persona ran again. This time the order it picked f
 
 For bigger design questions, the manager consults another AI, Astra 6.3 from OpenAI. It sends the facts and the current screens, and keeps its own favourite to itself so the second one cannot simply agree. It gets back a recommendation and several mock-ups, and I choose from pictures.
 
-The new customer dashboard came out of that. Two personas then did the same tasks on the old version and the new one. On a desktop, renewing a license went from six actions to two.
+The new customer dashboard came out of that. Two personas then did the same tasks on the old version and the new one. On a desktop, renewing a licence went from six actions to two.
 
 ## What the week looked like
 
@@ -150,7 +150,7 @@ In your first reply, before starting any session:
 1. A plan: issues grouped so no two sessions edit the same files, as a table.
 2. Your questions for me, one at a time, each with choices and your recommendation.
 
-Every session brief says: [the brief rules].
+Every session brief follows this template: [paste the coding agent template here].
 
 Merge a pull request yourself only when, on the exact final commit:
 - a persona subagent used the changed screens in a real browser and was not blocked;
