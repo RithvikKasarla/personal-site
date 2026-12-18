@@ -2,7 +2,7 @@
 title: "How I ran a team of AI agents from my cousin's wedding"
 description: "More than 100 pull requests in about a week, and I wrote none of the code. How I set up AI agents like an engineering team, and how I know the work is good."
 date: 2026-12-18
-draft: true
+draft: false
 ---
 
 My cousin was getting married, and I had a product to keep moving. I build Centura, software that helps landlords keep their rental licences and city paperwork up to date, and I am its only engineer. I was not going to spend the wedding at my laptop, writing code or prompting an agent.
