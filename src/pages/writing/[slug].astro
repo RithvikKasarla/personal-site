@@ -62,11 +62,60 @@ const { Content } = await render(post);
     color: var(--ink-soft);
   }
   .prose :global(code) { padding: 0.1em 0.35em; background: #efe2c9; border-radius: 4px; font-size: 0.9em; }
-  .prose :global(pre) { padding: 16px; overflow-x: auto; background: #2b1d10; color: var(--paper); border-radius: 6px; }
-  .prose :global(pre code) { padding: 0; background: none; }
+  /* Astro's highlighter writes its own colours inline, hence the !importants. Long lines wrap. */
+  .prose :global(pre) {
+    margin: 1.2em 0 1.6em;
+    padding: 18px 20px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #2b1d10 !important;
+    color: var(--paper) !important;
+    border-radius: 6px;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .prose :global(pre code) { padding: 0; background: none; font-size: inherit; }
+
+  /* Tables: a kraft header strip, and rows parted by the same dashed line as the stat boxes. */
+  .prose :global(table) {
+    width: 100%;
+    margin: 1.4em 0 1.8em;
+    border-collapse: collapse;
+    font-size: 16.5px;
+    line-height: 1.5;
+  }
+  .prose :global(th),
+  .prose :global(td) { padding: 11px 12px; text-align: left; vertical-align: top; }
+  .prose :global(th) { background: #efe2c9; border-bottom: 3px solid var(--kraft); font: 600 15px / 1.3 var(--font-sign); }
+  .prose :global(tbody tr) { border-bottom: 2px dashed var(--kraft); }
+  .prose :global(td:first-child) { font-weight: 700; }
   .prose :global(img) { max-width: 100%; height: auto; border: 6px solid var(--kraft); border-radius: 4px; }
 
   @media (max-width: 640px) {
     :global(.scene .w-typewriter) { left: 52%; width: 42%; bottom: 16%; }
+
+    /* Code gets a little of the card's margin back, so lines wrap less often. */
+    .prose :global(pre) { margin-inline: -12px; padding: 14px; font-size: 13.5px; }
+
+    .prose :global(th),
+    .prose :global(td) { padding-inline: 8px; }
+    .prose :global(th:first-child) { width: 38%; }
+
+    /* Three or more columns don't fit a phone: each row becomes its own paper slip, headed by its first
+       cell. The header row is hidden from view but still there for screen readers. */
+    .prose :global(table:has(th:nth-child(3))),
+    .prose :global(table:has(th:nth-child(3)) :is(tbody, tr, td)) { display: block; }
+    .prose :global(table:has(th:nth-child(3)) thead) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .prose :global(table:has(th:nth-child(3)) tbody tr) {
+      margin-bottom: 12px;
+      padding: 12px 14px;
+      background: #efe2c9;
+      border: 2px dashed var(--kraft);
+      border-radius: 8px;
+    }
+    .prose :global(table:has(th:nth-child(3)) td) { padding: 0; }
+    .prose :global(table:has(th:nth-child(3)) td:first-child) { font: 700 18px / 1.3 var(--font-sign); }
+    .prose :global(table:has(th:nth-child(3)) td:nth-child(2)) { margin: 2px 0 6px; font-weight: 600; color: var(--ink-soft); }
   }
 </style>
